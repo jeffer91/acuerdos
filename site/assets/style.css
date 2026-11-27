@@ -4,3 +4,5 @@
 .selectionbar{position:sticky;top:0;z-index:2;background:#edf4fc;border:1px solid #cbd9e9;border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}.selectionbar p{margin:4px 0}.select-course{justify-content:space-between;flex-wrap:nowrap;gap:8px}.select-course label{margin:0;display:flex;gap:7px;align-items:center}.select-course input{min-width:0!important;width:18px;height:18px}.select-course button{padding:7px 12px}.pending-table td:last-child{min-width:220px}
 
 #crosssection{margin:16px 0}details summary{cursor:pointer;color:#164d83;padding:6px 0}.cross-status{margin-top:7px;color:#596d81}.cross-status select{min-width:140px;font-size:12px}.cross-status button{font-size:12px;padding:6px 10px}#careerpath{flex:1;min-width:140px}
+
+.brand-logo{display:block;width:180px;height:60px;object-fit:contain;background:#fff;padding:7px;border-radius:7px;margin-bottom:12px}.select-course small{font-size:10px;max-width:100px;overflow-wrap:anywhere}

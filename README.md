@@ -17,3 +17,6 @@ La página /acuerdos/descargas/ sustituye la descarga masiva desde el administra
 
 ## Cruce de docentes con Repaso-Fire
 En Descargas, después de importar el Excel, abrir el cruce opcional. Consultar explícitamente una ruta concreta de Realtime Database o importar JSON. El catálogo de carreras es opcional; mapeo avanzado de nombres de campos. Coincidencias exactas únicas completan vacíos; aproximadas, homónimos y conflictos requieren revisión. No se modifica Repaso-Fire ni se persisten los datos de docentes. La base Repaso-Fire tiene reglas públicas según la captura del propietario: proteger los datos de origen es una tarea separada. No usar para emisión oficial sin revisión institucional.
+
+## Respaldo real de Repaso-Fire
+Importar TXT/JSON completo de forma local (admite BOM). Se identifican las cuatro colecciones conocidas y se agrupa por cédula. Se priorizan patrocinios Quito de mayo/agosto 2026; se conservan códigos existentes únicamente del mes correcto. Las discrepancias requieren revisión. La copia no se publica ni se importa a Firebase. Logo suministrado incorporado en portada y páginas interiores.
