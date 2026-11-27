@@ -8,3 +8,6 @@ Dos enlaces públicos sin autenticación: /acuerdos/docente/ y /acuerdos/admin/.
 5. Hasta configurar Firebase, cambios de cursos locales al navegador; PDF local, sin guardar datos personales. Los PDF son borradores con identificador aleatorio, no un código oficial. La numeración histórica y verificación de identidad se mantienen fuera de la app; no se garantiza ausencia de duplicados de docentes.
 6. No publicar datos de cédula, nombres, firmas ni documentos originales en GitHub.
 El esquema anterior de Supabase no se utiliza. La configuración se cargó en GitHub; la publicación de reglas en Firebase y pruebas remotas están pendientes. No modificar reglas de otros sistemas sin revisión.
+
+## Gestión centralizada de pendientes
+El administrador importa el Excel localmente (hoja Control conjunto), se excluyen los acuerdos firmados y se genera un ZIP o PDFs individuales. No se publican los nombres en GitHub ni se cargan a Firestore. Las cédulas y carreras faltantes se completan manualmente o se dejan espacios en blanco; los documentos son borradores. El portal docente ya no emite documentos libremente. La descarga no modifica el estado firmado del Excel.
