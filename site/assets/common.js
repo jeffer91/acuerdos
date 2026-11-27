@@ -8,7 +8,7 @@ export function node(tag,txt){const e=document.createElement(tag);if(txt!==undef
 let backend;
 const key='acuerdos_config_demo_2026';
 const fb=()=>backend??=import('./firebase.js');
-export async function getCourses(){if(configured){const saved=await (await fb()).getCourses();return courses.map(c=>({...c,...saved.find(x=>x.id===c.id)}))}try{return courses.map(c=>({...c,...JSON.parse(localStorage.getItem(key)||'[]').find(x=>x.id===c.id)}))}catch{return courses}}
+export async function getCourses(){if(configured){const saved=await (await fb()).getCourses();return courses.map(c=>({...c,active:false,...saved.find(x=>x.id===c.id)}))}try{return courses.map(c=>({...c,...JSON.parse(localStorage.getItem(key)||'[]').find(x=>x.id===c.id)}))}catch{return courses}}
 export async function saveCourse(c){if(configured)return (await fb()).saveCourse(c);const current=await getCourses();localStorage.setItem(key,JSON.stringify(current.map(x=>x.id===c.id?c:x)))}
 export async function submitAgreement(r){if(configured)await (await fb()).submitAgreement(r)}
 export function validId(s){if(!/^\d{10}$/.test(s)||+s.slice(0,2)<1||+s.slice(0,2)>24||+s[2]>5)return false;let n=0;for(let i=0;i<9;i++){let x=+s[i]*(i%2===0?2:1);n+=x>9?x-9:x}return (10-n%10)%10===+s[9]}
