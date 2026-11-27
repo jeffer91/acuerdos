@@ -32,7 +32,7 @@ service cloud.firestore {
      && request.resource.data.career is string && request.resource.data.career.size()>=2 && request.resource.data.career.size()<=120
      && request.resource.data.code is string && request.resource.data.code.matches('^BORRADOR-0[58]-[A-F0-9]{8}$')
      && request.resource.data.created_at==request.time
-     && request.resource.data.snapshot==get(/databases/$(database)/documents/courses/$(string(request.resource.data.course_id))).data
+     && ((request.resource.data.course_id==5 && request.resource.data.snapshot==get(/databases/$(database)/documents/courses/5).data) || (request.resource.data.course_id==8 && request.resource.data.snapshot==get(/databases/$(database)/documents/courses/8).data))
      && request.resource.data.snapshot.active==true;
     allow read,update,delete: if false;
   }
