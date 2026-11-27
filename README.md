@@ -14,3 +14,6 @@ El administrador importa el Excel localmente (hoja Control conjunto), se excluye
 
 ## Descargas selectivas
 La página /acuerdos/descargas/ sustituye la descarga masiva desde el administrador. Cada archivo Excel se lee localmente; la selección inicial es vacía y el ZIP contiene únicamente los acuerdos pendientes seleccionados explícitamente. Los filtros no cambian la selección. Se mantiene la descarga PDF individual.
+
+## Cruce de docentes con Repaso-Fire
+En Descargas, después de importar el Excel, abrir el cruce opcional. Consultar explícitamente una ruta concreta de Realtime Database o importar JSON. El catálogo de carreras es opcional; mapeo avanzado de nombres de campos. Coincidencias exactas únicas completan vacíos; aproximadas, homónimos y conflictos requieren revisión. No se modifica Repaso-Fire ni se persisten los datos de docentes. La base Repaso-Fire tiene reglas públicas según la captura del propietario: proteger los datos de origen es una tarea separada. No usar para emisión oficial sin revisión institucional.
