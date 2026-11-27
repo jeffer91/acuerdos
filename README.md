@@ -20,3 +20,6 @@ En Descargas, después de importar el Excel, abrir el cruce opcional. Consultar 
 
 ## Respaldo real de Repaso-Fire
 Importar TXT/JSON completo de forma local (admite BOM). Se identifican las cuatro colecciones conocidas y se agrupa por cédula. Se priorizan patrocinios Quito de mayo/agosto 2026; se conservan códigos existentes únicamente del mes correcto. Las discrepancias requieren revisión. La copia no se publica ni se importa a Firebase. Logo suministrado incorporado en portada y páginas interiores.
+
+## Portal docente reactivado
+Desde Descargas, cargar control y respaldo, verificar cédula y generar Enlace docente. Se comparte de forma privada. El enlace contiene un paquete cifrado localmente con una clave derivada de la cédula; no se publica una lista global ni se guardan datos en Firebase. El portal general acepta el enlace y la cédula. El paquete no constituye autenticación fuerte ni autorización institucional: cualquiera con enlace y cédula puede abrirlo, y el cliente público no certifica autenticidad, caducidad o revocación. Solo borradores. El estado de pendientes es una instantánea del Excel al crear el enlace.
