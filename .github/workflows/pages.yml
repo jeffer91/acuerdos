@@ -5,23 +5,62 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Validate static site
+        run: |
+          grep -q 'Genera tu acuerdo de patrocinio' site/docente/index.html
+          grep -q 'id="surnames"' site/docente/index.html
+          test -f site/assets/teacher-form.js
+          printf '%s\n' "$GITHUB_SHA" > site/version.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
+      - name: Check artifact registration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length') || count=0
+            if [ "$count" -eq 1 ]; then
+              echo "Pages artifact registered."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Pages artifact was not registered by GitHub."
+          exit 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published version and teacher form
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for i in $(seq 1 18); do
+            version=$(curl -fsSL --max-time 15 "${PAGE_URL%/}/version.txt?v=$GITHUB_SHA" || true)
+            if [ "$version" = "$GITHUB_SHA" ] && curl -fsSL --max-time 15 "${PAGE_URL%/}/docente/?v=$GITHUB_SHA" | grep -q 'Genera tu acuerdo de patrocinio'; then
+              echo "Published teacher form verified."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published version could not be verified."
+          exit 1
