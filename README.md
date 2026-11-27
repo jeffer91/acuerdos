@@ -23,3 +23,6 @@ Importar TXT/JSON completo de forma local (admite BOM). Se identifican las cuatr
 
 ## Portal docente público
 Formulario directo sin cuenta, búsqueda ni enlace individual. El docente escribe nombres, apellidos, cédula y carrera, selecciona mayo y/o agosto y genera borradores localmente. Se consulta únicamente la configuración de capacitaciones en Firestore; no se consulta el padrón de docentes ni se guardan datos personales. No verifica el estado firmado o la identidad, ni emite códigos oficiales. El control de pendientes y recuperación de códigos originales permanece en Descargas.
+
+## Formato de portada y códigos
+La portada no tiene pie ni línea inferior; las páginas 2–4 conservan sus pies. El código se presenta en dos líneas, como en los originales. Formato UGPA-RGI2-NN-PRO-134-2026-MM. Se conserva el código histórico válido desde el cruce de Descargas. Cuando no hay asignación comprobada (incluido el formulario público) se usa XX, no se inventa un número oficial. Máximos observados en respaldo: mayo 83, agosto 73; no son contadores en vivo.
