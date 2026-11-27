@@ -7,9 +7,28 @@ function font(size=11,bold=false,f='helvetica'){d.setFont(f,bold?'bold':'normal'
 function lines(t,w){return d.splitTextToSize(String(t),w)}
 function para(t,bold=false,size=11){font(size,bold);const a=lines(t,170);text(a,20,y,{lineHeightFactor:1.12});y+=a.length*4.4+1.7}
 function title(t){y+=2;para(t,true,11.5)}
-function page(n){if(n>1)d.addPage();d.setTextColor(...ink);if(n>1){if(typeof d.addImage==='function')d.addImage(logo,'PNG',20,9,48,16);else{font(14,true);text('ITSQMET',20,18)}}d.setDrawColor(160);d.line(20,27,190,27);if(n>1){d.line(20,277,190,277);font(8);text('Página '+n+' de 4',20,282);text('Quito – Ecuador | www.itsqmet.edu.ec',190,282,{align:'right'});font(7);text('BORRADOR · Pendiente de firma y aprobación institucional',105,288,{align:'center'});}y=37}
+function page(n){if(n>1)d.addPage();d.setTextColor(...ink);if(n>1){if(typeof d.addImage==='function')d.addImage(logo,'PNG',20,9,48,16);else{font(14,true);text('ITSQMET',20,18)}}d.setDrawColor(160);if(n>1){d.line(20,27,190,27);d.line(20,277,190,277);font(8);text('Página '+n+' de 4',20,282);text('Quito – Ecuador | www.itsqmet.edu.ec',190,282,{align:'right'});font(7);text('BORRADOR · Pendiente de firma y aprobación institucional',105,288,{align:'center'});}y=37}
 function centered(t,yy,size=15,b=true,w=165){font(size,b,'times');const a=lines(t,w);text(a,105,yy,{align:'center'});return yy+a.length*size*.45}
-page(1);d.rect(16,32,178,49);d.line(54,32,54,81);d.line(157,32,157,81);if(typeof d.addImage==='function')d.addImage(logo,'PNG',18,50,34,11.33);else{font(11,true);text('ITSQMET',35,53,{align:'center'})}font(9);text('Unidad de Gestión de Procesos Académicos',105,38,{align:'center'});font(8.5,true);text('Acuerdo de Patrocinio Institucional',105,43,{align:'center'});let yy=49;for(const t of ['Docente: '+r.full_name,'Carrera: '+r.career,'Capacitación: '+c.title]){font(7.5,true);const a=lines(t,98);text(a,105,yy,{align:'center'});yy+=a.length*3.1+1}font(9);text('Código:',175,42,{align:'center'});text(codeLines(r.code),175,49,{align:'center'});yy=centered('ACUERDO DE PATROCINIO INSTITUCIONAL',126,17);yy=centered('DOCENTE: '+r.full_name,yy+8,15);yy=centered(r.career,yy+5,14);centered('CAPACITACIÓN: '+c.title,yy+6,14);
+page(1);
+// Cabecera de portada según las proporciones del modelo institucional A4.
+const hx=10,hy=19,hw=190,hh=48,left=51,middle=101,right=38,mx=hx+left,rx=mx+middle,cx=mx+middle/2,rc=rx+right/2;
+d.setTextColor(0,0,0);d.setDrawColor(0);
+if(typeof d.setLineWidth==='function')d.setLineWidth(.28);
+d.rect(hx,hy,hw,hh);d.line(mx,hy,mx,hy+hh);d.line(rx,hy,rx,hy+hh);d.line(mx,hy+8,mx+middle,hy+8);
+if(typeof d.addImage==='function')d.addImage(logo,'PNG',hx+4,hy+(hh-14.333)/2,43,14.333);else{font(12,true,'times');text('ITSQMET',hx+left/2,hy+hh/2,{align:'center'})}
+font(10,false,'times');text('Unidad De Gestión De Procesos Académicos',cx,hy+5.4,{align:'center'});
+font(10,true);text('Acuerdo de Patrocinio Institucional',cx,hy+12,{align:'center'});
+const blocks=['Docente: '+r.full_name,'Carrera: '+r.career,'Capacitación: '+c.title];
+let fs=10.5,step=4.8,wrapped;
+for(;;){font(fs,true,'times');wrapped=blocks.map(t=>lines(t,middle-6));step=fs*.352778*1.27;const needed=wrapped.reduce((a,v)=>a+v.length*step,0);if(needed<=28||fs<=7.5)break;fs-=.5}
+const available=31;const used=wrapped.reduce((a,v)=>a+v.length*step,0);const gap=Math.max(.4,(available-used)/4);
+let pos=hy+15+gap+step*.75;
+for(const block of wrapped){for(const line of block){text(line,cx,pos,{align:'center'});pos+=step}pos+=gap}
+font(10,false,'times');text('Código:',rc,hy+14,{align:'center'});
+const cl=codeLines(r.code);cl.forEach((line,i)=>text(line,rc,hy+23+i*5.3,{align:'center'}));
+if(typeof d.setLineWidth==='function')d.setLineWidth(.2);
+d.setTextColor(...ink);
+let yy=centered('ACUERDO DE PATROCINIO INSTITUCIONAL',126,17);yy=centered('DOCENTE: '+r.full_name,yy+8,15);yy=centered(r.career,yy+5,14);centered('CAPACITACIÓN: '+c.title,yy+6,14);
 const xs=[16,75.3,134.6],names=[r.full_name,c.reviewer,c.approver],roles=['Docente','Gestor de Procesos Académicos','Vicerrector'];for(let i=0;i<3;i++){d.rect(xs[i],228,59.3,43);font(9,true);text(['Elaborado por','Revisado por','Aprobado por'][i],xs[i]+29.6,233,{align:'center'});d.line(xs[i],250,xs[i]+59.3,250);font(7);text(lines('NOMBRE: '+(names[i]||'Pendiente'),55),xs[i]+2,254);font(7);text(lines('CARGO: '+roles[i],55),xs[i]+2,267)}
 page(2);font(13,true);text('Acuerdo De Patrocinio Institucional',105,y,{align:'center'});y+=9;para('Instituto Tecnológico Superior Quito Metropolitano (ITSQMET)',true);
 para('En la ciudad de Quito, desde el '+dateText(c.reference_date)+', el/la señor(a) '+r.full_name+', con número de cédula '+r.cedula+', quien en lo sucesivo se denominará “El Colaborador”, acuerda suscribir con el Instituto Tecnológico Superior Quito Metropolitano (ITSQMET) el presente acuerdo de patrocinio institucional conforme a las siguientes declaraciones y cláusulas:');title('Antecedentes');para('El Colaborador actualmente se encuentra vinculado(a) como Docente en el ITSQMET. El ITSQMET, en el marco de su política de patrocinio institucional, considera oportuno impulsar la participación de El Colaborador en la capacitación '+c.title+', con el objetivo de contribuir a su desarrollo profesional y fortalecer las competencias requeridas en su labor académica.');para('El patrocinio institucional comprende los siguientes:');const items=['Apoyo Institucional','Financiamiento total del costo del curso','Financiamiento parcial del costo del curso (indicar porcentaje: '+(c.support==='partial'?c.percentage+' %':'%')+')','Anticipo de sueldos/honorarios','Cambio temporal en modalidad de trabajo','Licencia con remuneración','Licencia sin remuneración','Ajuste de horario laboral'];for(let i=0;i<items.length;i++){const h=10;d.rect(20,y,150,h);d.rect(170,y,20,h);font(i===0?10:9,i===0);text(lines(items[i],146),22,y+6);text(i===0?'Marcar':(i===1&&c.support==='total')||(i===2&&c.support==='partial')?'X':'',180,y+6,{align:'center'});y+=h}
