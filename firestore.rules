@@ -14,14 +14,14 @@ service cloud.firestore {
     && ((c.percentage==100 && c.support=='total') || (c.percentage==0 && c.support=='none') || (c.percentage>0 && c.percentage<100 && c.support=='partial'))
     && c.reviewer is string && c.reviewer.size()<=100 && c.approver is string && c.approver.size()<=100 && c.active is bool;
   }
-  match /courses/{id} {
+  match /acuerdos_courses/{id} {
     allow read: if id in ['5','8'];
     // Publicación pública solicitada: cualquiera puede cambiar estos campos.
     // No utilizar para aprobar documentos oficiales.
     allow create,update: if validCourse(request.resource.data,id);
     allow delete: if false;
   }
-  match /submissions/{id} {
+  match /acuerdos_submissions/{id} {
     // Envío público, sin lectura, edición ni eliminación desde ningún cliente web.
     allow create: if id.matches('^[0-9a-f-]{36}$')
      && request.resource.data.keys().hasOnly(['course_id','cedula','full_name','career','code','snapshot','created_at'])
@@ -32,7 +32,7 @@ service cloud.firestore {
      && request.resource.data.career is string && request.resource.data.career.size()>=2 && request.resource.data.career.size()<=120
      && request.resource.data.code is string && request.resource.data.code.matches('^BORRADOR-0[58]-[A-F0-9]{8}$')
      && request.resource.data.created_at==request.time
-     && ((request.resource.data.course_id==5 && request.resource.data.snapshot==get(/databases/$(database)/documents/courses/5).data) || (request.resource.data.course_id==8 && request.resource.data.snapshot==get(/databases/$(database)/documents/courses/8).data))
+     && ((request.resource.data.course_id==5 && request.resource.data.snapshot==get(/databases/$(database)/documents/acuerdos_courses/5).data) || (request.resource.data.course_id==8 && request.resource.data.snapshot==get(/databases/$(database)/documents/acuerdos_courses/8).data))
      && request.resource.data.snapshot.active==true;
     allow read,update,delete: if false;
   }
