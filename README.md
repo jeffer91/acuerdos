@@ -11,3 +11,6 @@ El esquema anterior de Supabase no se utiliza. La configuración se cargó en Gi
 
 ## Gestión centralizada de pendientes
 El administrador importa el Excel localmente (hoja Control conjunto), se excluyen los acuerdos firmados y se genera un ZIP o PDFs individuales. No se publican los nombres en GitHub ni se cargan a Firestore. Las cédulas y carreras faltantes se completan manualmente o se dejan espacios en blanco; los documentos son borradores. El portal docente ya no emite documentos libremente. La descarga no modifica el estado firmado del Excel.
+
+## Descargas selectivas
+La página /acuerdos/descargas/ sustituye la descarga masiva desde el administrador. Cada archivo Excel se lee localmente; la selección inicial es vacía y el ZIP contiene únicamente los acuerdos pendientes seleccionados explícitamente. Los filtros no cambian la selección. Se mantiene la descarga PDF individual.
