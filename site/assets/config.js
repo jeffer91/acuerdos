@@ -1,1 +1,2 @@
-export const config={url:"",key:""}; // Solo URL y clave publicable. Nunca service_role.
+// Configuración web pública de Firebase. Nunca colocar credenciales de servicio.
+export const config={apiKey:"",authDomain:"",projectId:"",appId:""};

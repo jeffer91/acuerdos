@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function validCourse(c,id) {
+   return c.keys().hasOnly(['id','title','reference_date','start_date','end_date','hours','percentage','support','base_code','reviewer','approver','active'])
+    && c.keys().hasAll(['id','title','reference_date','start_date','end_date','hours','percentage','support','base_code','reviewer','approver','active'])
+    && ((id=='5' && c.id==5 && c.base_code=='UGPA-RGI2-{n}-PRO-134-2026-05') || (id=='8' && c.id==8 && c.base_code=='UGPA-RGI2-{n}-PRO-134-2026-08'))
+    && c.title is string && c.title.size()>=1 && c.title.size()<=220
+    && c.reference_date is string && c.reference_date.matches('^2026-0[4-9]-[0-3][0-9]$')
+    && (c.start_date==null || (c.start_date is string && c.start_date.matches('^2026-0[4-9]-[0-3][0-9]$')))
+    && (c.end_date==null || (c.end_date is string && c.end_date.matches('^2026-0[4-9]-[0-3][0-9]$')))
+    && (c.hours==null || (c.hours is int && c.hours>=0 && c.hours<=500))
+    && c.percentage is int && c.percentage>=0 && c.percentage<=100
+    && ((c.percentage==100 && c.support=='total') || (c.percentage==0 && c.support=='none') || (c.percentage>0 && c.percentage<100 && c.support=='partial'))
+    && c.reviewer is string && c.reviewer.size()<=100 && c.approver is string && c.approver.size()<=100 && c.active is bool;
+  }
+  match /courses/{id} {
+    allow read: if id in ['5','8'];
+    // Publicación pública solicitada: cualquiera puede cambiar estos campos.
+    // No utilizar para aprobar documentos oficiales.
+    allow create,update: if validCourse(request.resource.data,id);
+    allow delete: if false;
+  }
+  match /submissions/{id} {
+    // Envío público, sin lectura, edición ni eliminación desde ningún cliente web.
+    allow create: if id.matches('^[0-9a-f-]{36}$')
+     && request.resource.data.keys().hasOnly(['course_id','cedula','full_name','career','code','snapshot','created_at'])
+     && request.resource.data.keys().hasAll(['course_id','cedula','full_name','career','code','snapshot','created_at'])
+     && request.resource.data.course_id in [5,8]
+     && request.resource.data.cedula is string && request.resource.data.cedula.matches('^[0-9]{10}$')
+     && request.resource.data.full_name is string && request.resource.data.full_name.size()>=2 && request.resource.data.full_name.size()<=161
+     && request.resource.data.career is string && request.resource.data.career.size()>=2 && request.resource.data.career.size()<=120
+     && request.resource.data.code is string && request.resource.data.code.matches('^BORRADOR-0[58]-[A-F0-9]{8}$')
+     && request.resource.data.created_at==request.time
+     && request.resource.data.snapshot==get(/databases/$(database)/documents/courses/$(string(request.resource.data.course_id))).data
+     && request.resource.data.snapshot.active==true;
+    allow read,update,delete: if false;
+  }
+  match /{document=**} {allow read,write: if false;}
+ }
+}

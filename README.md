@@ -1,12 +1,10 @@
-# Acuerdos de patrocinio ITSQMET
-Período abril–septiembre 2026; exclusivamente mayo y agosto.
-- Docente: /acuerdos/docente/
-- Administrador: /acuerdos/admin/
-## Activación (no utilizar con datos reales hasta completar)
-1. Crear proyecto Supabase exclusivo y ejecutar backend/schema.sql.
-2. Crear usuario administrador en Auth, deshabilitar registro público y asignar **app_metadata** `{"acuerdos_admin":true}` desde el servidor (no user_metadata). Usar contraseña robusta.
-3. Poner URL y clave publicable en site/assets/config.js. No poner claves secretas.
-4. Verificar RLS y probar invitación, emisión, duplicados, descarga, ausencia de accesos anónimos a datos personales.
-5. Importar en privado el registro histórico completo de acuerdos y ajustar contadores antes de habilitar los cursos. Los máximos observados 06 y 03 son solo mínimos de reserva. No se incluyeron datos personales ni PDFs firmados.
-6. Validar membrete, responsables autorizados, fechas reales, cláusulas y prueba visual de PDF de cuatro páginas antes de activar. Las fechas de referencia son históricas; el PDF no certifica firma ni aprobación previa.
-GitHub Actions publica exclusivamente site/. Los dos portales son públicos; administración y emisión requieren autorización. Los códigos de invitación se entregan privadamente. Los cursos permanecen deshabilitados inicialmente. El PDF es una reconstrucción textual, sin membrete original ni firmas. CSV abre en Excel. La corrección de acuerdos emitidos requiere procedimiento administrativo controlado (no se permite sobrescribir registros).
+# Acuerdos ITSQMET · abril–septiembre 2026
+Dos enlaces públicos sin autenticación: /acuerdos/docente/ y /acuerdos/admin/. Hosting GitHub Pages; backend previsto Firestore (Firebase Spark).
+## Configuración
+1. Crear proyecto Firebase dedicado, registrar app web y crear Firestore en modo producción. No activar Authentication.
+2. Pegar los datos de configuración web pública en site/assets/config.js. No usar cuentas de servicio.
+3. Revisar y probar firestore.rules antes de publicar. Los cambios de capacitaciones son públicos y cualquiera puede modificarlos; NO usar esta modalidad para emisión oficial. Los envíos personales solo permiten creación, nunca lectura desde navegador. Revisar registros desde consola Firebase con permisos de propietario. La recepción pública es susceptible de spam y suplantación; habilitar App Check y controlar cuotas antes de uso real.
+4. Guardar las dos capacitaciones desde el panel público para crear los documentos courses/5 y courses/8 antes de recibir envíos. Confirmar fechas, horas, responsables, cláusulas y membrete.
+5. Hasta configurar Firebase, cambios de cursos locales al navegador; PDF local, sin guardar datos personales. Los PDF son borradores con identificador aleatorio, no un código oficial. La numeración histórica y verificación de identidad se mantienen fuera de la app; no se garantiza ausencia de duplicados de docentes.
+6. No publicar datos de cédula, nombres, firmas ni documentos originales en GitHub.
+El esquema anterior de Supabase no se utiliza. No se ha desplegado ningún proyecto Firebase todavía.
