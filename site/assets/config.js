@@ -1,0 +1,1 @@
+export const config={url:"",key:""}; // Solo URL y clave publicable. Nunca service_role.
